@@ -1,554 +1,407 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alles Gute zum 65.!</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<title>Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ======================================================
-   EINSTELLUNGEN – hier einfach anpassen
-   (Texte stehen weiter unten im <script> unter CONFIG)
-   ====================================================== */
-:root{
-  --no-red:#BA0C2F; --no-blue:#00205B; --white:#ffffff;
-  --de-black:#1a1a1a; --de-red:#DD0000; --de-gold:#FFCE00;
-  --sky1:#0b2a5c; --sky2:#3c6fb0; --sky3:#f6c48a;
-  --sea1:#1d5f95; --sea2:#0d3d6b;
-}
+/* ============ SETTINGS — edit these ============ */
+/* (in the script block below: LOCATION, NEWS_FEED, BINS) */
+
+:root{--bg:#0b0d10;--line:#1f242b;--ink:#eef0f3;--muted:#8a929d;--dim:#6b737e;--blue:#7fb0ff;--rain:#6fb2ff;--amber:#f2c063;--red:#ff8a75}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--sky1);
-  font-family:'Nunito',Arial,sans-serif;color:#fff}
-#stage{position:relative;width:100vw;height:100vh;overflow:hidden;
-  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--sky3) 70%,#f9dcb0 74%)}
-
-/* Bunting */
-.bunting{position:absolute;top:0;left:0;right:0;height:9vh;z-index:5}
-.bunting svg{width:100%;height:100%}
-
-/* Header text */
-.head{position:absolute;top:10.5vh;left:0;right:0;text-align:center;z-index:6}
-.greet{font-weight:800;font-size:2.6vh;letter-spacing:.35em;text-transform:uppercase;opacity:.9}
-.greet span{display:inline-block;margin:0 .6em}
-.title{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:1;
-  font-size:7.4vh;margin-top:1vh;text-shadow:0 .4vh 1.2vh rgba(0,0,0,.35)}
-.big65{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:24vh;line-height:.9;
-  background:linear-gradient(180deg,#fff6c2 0%,var(--de-gold) 45%,#d99a00 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 .6vh 0 rgba(0,0,0,.25));animation:pulse 3.5s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.sub{font-size:3.2vh;font-weight:700;margin-top:.5vh;text-shadow:0 .2vh .6vh rgba(0,0,0,.4)}
-
-/* Side cards */
-.card{position:absolute;z-index:7;background:rgba(0,20,60,.45);border:.2vh solid rgba(255,255,255,.25);
-  border-radius:2vh;padding:1.6vh 2vh;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  box-shadow:0 1vh 3vh rgba(0,0,0,.25)}
-#clockCard{top:14vh;left:2.5vw;width:21vw;text-align:center}
-#clock{font-size:7vh;font-weight:800;line-height:1}
-#date{font-size:2.3vh;opacity:.9;margin-top:.6vh}
-#countCard{top:14vh;right:2.5vw;width:21vw;text-align:center}
-#countLabel{font-size:2.1vh;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
-#countValue{font-size:5.4vh;font-weight:800;line-height:1.1;margin-top:.6vh;color:var(--de-gold)}
-#countSub{font-size:2.1vh;opacity:.9;margin-top:.4vh}
-#msgCard{left:50%;transform:translateX(-50%);top:51vh;width:60vw;padding:1.2vh 2vh;text-align:center;
-  font-size:2.9vh;font-weight:700;background:rgba(255,255,255,.92);color:var(--no-blue)}
-#msgCard small{display:block;font-weight:400;font-size:2.1vh;color:#33507f;margin-top:.3vh}
-
-/* Scene */
-.scene{position:absolute;left:0;right:0;bottom:0;height:42vh;z-index:3}
-.scene svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%}
-.shore .flag svg{display:block;width:100%;height:100%}
-.waves{position:absolute;left:0;bottom:0;width:200%;height:15vh;z-index:4}
-.w1{animation:waves 14s linear infinite}
-.w2{animation:waves 9s linear infinite reverse;opacity:.75}
-@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* Ship */
-#shipWrap{position:absolute;bottom:7.5vh;left:0;width:36vh;height:20.4vh;z-index:4;
-  animation:sail 70s linear infinite;animation-delay:-28s}
-#ship{width:100%;height:100%;animation:bob 4s ease-in-out infinite;transform-origin:50% 80%}
-@keyframes sail{0%{left:-32vh}100%{left:104vw}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-.8vh) rotate(.8deg)}}
-.smoke{animation:smoke 3s ease-out infinite;opacity:0}
-.smoke.s2{animation-delay:1s}.smoke.s3{animation-delay:2s}
-@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-30px,-40px) scale(1.8)}}
-
-/* Shore labels */
-.shore{position:absolute;bottom:17vh;z-index:5;font-weight:800;font-size:2vh;
-  background:rgba(0,0,0,.35);padding:.4vh 1vh;border-radius:1vh;display:flex;align-items:center;gap:.8vh}
-.shore .flag{width:3.6vh;height:2.5vh;border-radius:.3vh;overflow:hidden;box-shadow:0 0 0 .15vh #fff}
-#shoreDE{left:15vw}
-#shoreNO{right:1.5vw}
-
-/* Confetti & stars */
-#confetti{position:absolute;inset:0;z-index:10;pointer-events:none}
-.star{position:absolute;width:.4vh;height:.4vh;background:#fff;border-radius:50%;animation:tw 3s infinite}
-@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
-
-/* ---------- Geschenk & Torte ---------- */
-#gift{position:absolute;left:4vw;top:31vh;width:17vw;z-index:7;cursor:pointer;text-align:center;
-  -webkit-tap-highlight-color:transparent}
-#gift svg{width:100%;height:auto;animation:wiggle 2.6s ease-in-out infinite;transform-origin:50% 90%;
-  filter:drop-shadow(0 1vh 1.2vh rgba(0,0,0,.35))}
-#gift .hint{display:inline-block;margin-top:.6vh;font-weight:800;font-size:2.2vh;
-  background:var(--de-gold);color:#00205B;padding:.5vh 1.4vh;border-radius:2vh;animation:hint 1.6s ease-in-out infinite}
-@keyframes wiggle{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}
-  75%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}85%{transform:rotate(0)}}
-@keyframes hint{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-#gift.gone{display:none}
-
-#overlay{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;
-  background:radial-gradient(circle at 50% 55%,rgba(255,206,0,.35) 0%,rgba(255,206,0,0) 55%),linear-gradient(180deg,#0b2a5c,#00143c)}
-#overlay.show{display:flex}
-#bigGift{position:absolute;width:40vh;left:50%;top:50%;transform:translate(-50%,-50%)}
-#bigGift svg{width:100%;height:auto}
-#bigGift.shake svg{animation:shake .12s linear infinite}
-@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-4px,2px) rotate(-3deg)}
-  50%{transform:translate(4px,-2px) rotate(3deg)}75%{transform:translate(-3px,-1px) rotate(-2deg)}100%{transform:translate(0,0)}}
-#lid{transition:transform 1s cubic-bezier(.2,.8,.3,1),opacity 1s}
-#bigGift.open #lid{transform:translate(120px,-420px) rotate(70deg);opacity:0}
-#bigGift.open #box{animation:boxOut .9s .3s forwards}
-@keyframes boxOut{to{opacity:0;transform:translateY(40px) scale(.8)}}
-
-#cake{width:58vh;opacity:0;transform:scale(.2) translateY(30vh);transition:transform 1.2s cubic-bezier(.2,1.4,.4,1),opacity .6s}
-#cake.show{opacity:1;transform:scale(1) translateY(0)}
-#cake svg{width:100%;height:auto;overflow:visible}
-.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .25s ease-in-out infinite alternate}
-@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
-.out .flame{animation:none;opacity:0;transition:opacity .4s}
-.puff{opacity:0}
-.out .puff{animation:puff 1.6s ease-out forwards}
-@keyframes puff{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
-
-#cakeText{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:6.5vh;text-align:center;
-  text-shadow:0 .4vh 1vh rgba(0,0,0,.5);opacity:0;transition:opacity 1s .8s;margin-bottom:1vh}
-#cakeHint{font-size:2.4vh;font-weight:800;margin-top:1.2vh;opacity:0;transition:opacity 1s 1.4s}
-#overlay.cake #cakeText,#overlay.cake #cakeHint{opacity:1}
-#closeBtn{position:absolute;top:3vh;right:3vw;font-size:3vh;font-weight:800;background:rgba(255,255,255,.15);
-  border:.2vh solid rgba(255,255,255,.4);color:#fff;border-radius:3vh;padding:.8vh 2vh;cursor:pointer}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.disp{font-family:"Space Grotesk",Inter,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;padding:34px 44px;display:flex;flex-direction:column;transform-origin:0 0}
+.top{display:flex;align-items:stretch;gap:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.vr{width:1px;background:var(--line);flex:none}
+.lbl{font-size:12px;color:var(--muted)}
+.clock{font-size:76px;font-weight:300;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bin{display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+.bin b{display:block;font-size:14px;font-weight:600;line-height:1.15}
+.bin span{display:block;font-size:12px;color:var(--muted)}
+.temp{font-size:68px;font-weight:300;line-height:1;letter-spacing:-.04em}
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.bartrack{height:44px;width:100%;border-radius:6px;background:#151a20;display:flex;align-items:flex-end;overflow:hidden}
+.bartrack div{width:100%;background:#4f8fe6;border-radius:6px 6px 0 0;min-height:2px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:8px 4px;border-radius:12px}
+.day.now{background:#141a22}
+.bottom{flex:1;min-height:0;display:flex;gap:40px;padding-top:28px}
+.news{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.lead-meta{font-size:12px;color:var(--red);font-weight:600}
+.lead-title{font-size:32px;font-weight:500;line-height:1.12;letter-spacing:-.02em;margin-top:8px;max-width:700px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lead-desc{font-size:15px;color:#a9b0ba;line-height:1.5;margin-top:10px;max-width:660px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px;padding-top:16px;border-top:1px solid var(--line)}
+.ngrid .m{font-size:12px;font-weight:600;color:var(--blue)}
+.ngrid .t{font-size:16px;font-weight:500;line-height:1.38;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal{width:320px;flex:none;display:flex;flex-direction:column;gap:12px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dow{font-size:11px;color:var(--dim);padding-bottom:4px}
+.c{display:flex;align-items:center;justify-content:center;border-radius:8px;font-variant-numeric:tabular-nums;font-weight:500;height:32px;font-size:13px;color:#e6e9ee}
+.sm .c{height:26px;font-size:12px;border-radius:7px}
+.sm .dow{font-size:10px;padding-bottom:3px}
+.c.sun{color:#e0897c}.c.past{color:#4f5661}
+.c.red{background:rgba(255,122,102,.16);color:var(--red)}
+.c.obs{background:rgba(242,192,99,.12);color:var(--amber)}
+.c.today{background:#5b9dff;color:#0b0d10;font-weight:700}
+.up{display:flex;align-items:baseline;gap:10px;font-size:13px}
+.up .d{width:50px;flex:none;font-weight:600}
+.up .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up .w{color:var(--dim);font-size:12px;white-space:nowrap}
+.r{color:var(--red)}.o{color:var(--amber)}
+.btn{min-height:44px;padding:0 18px;border:1px solid #2a3442;border-radius:12px;background:transparent;color:#cfe0ff;font:500 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.big{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hidden{display:none!important}
+.err{color:var(--dim);font-size:13px}
 </style>
 </head>
 <body>
 <div id="stage">
-
-  <!-- Wimpelkette: Norwegen & Deutschland im Wechsel -->
-  <div class="bunting"><svg id="buntingSvg" viewBox="0 0 1280 90" preserveAspectRatio="none"></svg></div>
-
-  <div class="head">
-    <div class="greet"><span>Herzlichen Glückwunsch</span>✦<span>Gratulerer med dagen</span></div>
-    <div class="title" id="title">Alles Gute, Mama!</div>
-    <div class="big65">65</div>
-    <div class="sub" id="sub">Leinen los für ein neues Lebensjahr ⚓</div>
-  </div>
-
-  <div class="card" id="clockCard">
-    <div id="clock">--:--</div>
-    <div id="date">&nbsp;</div>
-  </div>
-
-  <div class="card" id="countCard">
-    <div id="countLabel">Noch bis zum Geburtstag</div>
-    <div id="countValue">–</div>
-    <div id="countSub">&nbsp;</div>
-  </div>
-
-  <!-- Landschaft: links flaches Deutschland, rechts norwegische Fjorde -->
-  <div class="scene">
-    <svg class="land" viewBox="0 0 1280 420" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#5a6f97"/><stop offset="1" stop-color="#2c3f66"/>
-        </linearGradient>
-        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3b5078"/><stop offset="1" stop-color="#1b2b4c"/>
-        </linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2a74ad"/><stop offset="1" stop-color="#0d3d6b"/>
-        </linearGradient>
-      </defs>
-      <!-- Sonne -->
-      <circle cx="640" cy="250" r="70" fill="#ffe3a3" opacity=".75"/>
-      <!-- Norwegen: Berge rechts -->
-      <polygon fill="url(#mtn1)" points="700,300 820,150 880,210 960,90 1040,190 1100,120 1180,200 1280,110 1280,300"/>
-      <polygon fill="#fff" opacity=".9" points="960,90 985,122 970,118 955,130 940,115"/>
-      <polygon fill="#fff" opacity=".9" points="1100,120 1118,142 1104,138 1092,148 1085,138"/>
-      <polygon fill="#fff" opacity=".9" points="1280,110 1280,140 1262,128 1250,135"/>
-      <polygon fill="url(#mtn2)" points="820,300 900,200 980,260 1060,170 1150,250 1230,190 1280,230 1280,300"/>
-      <!-- kleine rote Hütten -->
-      <rect x="1000" y="282" width="18" height="12" fill="#BA0C2F"/><polygon points="997,282 1009,272 1021,282" fill="#5a1a1a"/>
-      <rect x="1040" y="286" width="14" height="10" fill="#BA0C2F"/><polygon points="1037,286 1047,278 1057,286" fill="#5a1a1a"/>
-      <!-- Deutschland: sanfte Hügel links mit Leuchtturm -->
-      <path fill="#3d6b4a" d="M0,300 L0,240 C80,225 160,235 240,250 C300,262 360,270 420,300 Z"/>
-      <path fill="#2f5a3c" d="M0,300 L0,265 C100,255 220,265 340,300 Z"/>
-      <rect x="150" y="190" width="18" height="60" fill="#fff"/>
-      <rect x="150" y="205" width="18" height="10" fill="#DD0000"/>
-      <rect x="150" y="228" width="18" height="10" fill="#DD0000"/>
-      <rect x="146" y="182" width="26" height="10" fill="#1a1a1a"/>
-      <circle cx="159" cy="180" r="6" fill="#FFCE00"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
-      <!-- Meer -->
-      <rect x="0" y="295" width="1280" height="125" fill="url(#sea)"/>
-      <ellipse cx="640" cy="320" rx="160" ry="6" fill="#ffe3a3" opacity=".35"/>
-    </svg>
-
-    <div id="shoreDE" class="shore">
-      <div class="flag"><svg viewBox="0 0 5 3" width="100%" height="100%"><rect width="5" height="1" fill="#1a1a1a"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></div>
-      Deutschland
+  <div class="top">
+    <div style="width:250px;flex:none">
+      <div class="clock disp" id="clock">--:--</div>
+      <div style="font-size:16px;font-weight:500;margin-top:10px" id="date"></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px" id="sub"></div>
+      <div id="bin"></div>
     </div>
-    <div id="shoreNO" class="shore">
-      Norge
-      <div class="flag"><svg viewBox="0 0 22 16" width="100%" height="100%"><rect width="22" height="16" fill="#BA0C2F"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205B"/><rect y="7" width="22" height="2" fill="#00205B"/></svg></div>
+    <div class="vr"></div>
+    <div style="width:190px;flex:none;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:center;gap:10px"><span id="nowIcon"></span><div class="temp disp" id="nowTemp">–°</div></div>
+      <div style="font-size:14px;font-weight:500;margin-top:8px" id="nowText">Loading…</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px" id="nowSub"></div>
     </div>
-
-    <!-- Kreuzfahrtschiff -->
-    <div id="shipWrap">
-      <svg id="ship" viewBox="0 0 300 170">
-        <!-- Rauch -->
-        <circle class="smoke"    cx="196" cy="28" r="10" fill="#ddd"/>
-        <circle class="smoke s2" cx="196" cy="28" r="10" fill="#ddd"/>
-        <circle class="smoke s3" cx="196" cy="28" r="10" fill="#ddd"/>
-        <!-- Schornstein -->
-        <path d="M184,40 L210,40 L206,78 L188,78 Z" fill="#BA0C2F"/>
-        <rect x="186" y="50" width="22" height="6" fill="#fff"/>
-        <rect x="186" y="58" width="22" height="4" fill="#00205B"/>
-        <!-- Aufbauten -->
-        <path d="M70,110 L80,78 L250,78 L262,110 Z" fill="#f4f6fa"/>
-        <path d="M95,80 L104,58 L232,58 L240,80 Z" fill="#fff"/>
-        <path d="M122,60 L130,44 L178,44 L184,60 Z" fill="#fff"/>
-        <!-- Fenster -->
-        <g fill="#3a76b8">
-          <rect x="90" y="88" width="160" height="6" rx="3"/>
-          <rect x="88" y="98" width="166" height="5" rx="2.5"/>
-          <rect x="110" y="66" width="120" height="6" rx="3"/>
-          <rect x="136" y="49" width="40" height="5" rx="2.5"/>
-        </g>
-        <!-- Rumpf -->
-        <path d="M20,108 L286,108 L268,150 L44,150 Z" fill="#fff"/>
-        <path d="M30,132 L278,132 L268,150 L44,150 Z" fill="#00205B"/>
-        <rect x="26" y="120" width="256" height="4" fill="#DD0000"/>
-        <rect x="26" y="124" width="256" height="3" fill="#FFCE00"/>
-        <g fill="#1d3f70">
-          <circle cx="60" cy="114" r="2.4"/><circle cx="80" cy="114" r="2.4"/><circle cx="100" cy="114" r="2.4"/>
-          <circle cx="120" cy="114" r="2.4"/><circle cx="140" cy="114" r="2.4"/><circle cx="160" cy="114" r="2.4"/>
-          <circle cx="180" cy="114" r="2.4"/><circle cx="200" cy="114" r="2.4"/><circle cx="220" cy="114" r="2.4"/>
-          <circle cx="240" cy="114" r="2.4"/><circle cx="260" cy="114" r="2.4"/>
-        </g>
-        <text x="150" y="145" text-anchor="middle" font-family="Nunito,Arial" font-weight="800" font-size="11" fill="#fff" letter-spacing="2">MS 65 · GEBURTSTAG</text>
-        <!-- Mast mit Flaggen -->
-        <line x1="270" y1="108" x2="270" y2="60" stroke="#999" stroke-width="2"/>
-        <line x1="40" y1="108" x2="40" y2="70" stroke="#999" stroke-width="2"/>
-        <g transform="translate(270,60)"><rect width="22" height="16" fill="#BA0C2F"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205B"/><rect y="7" width="22" height="2" fill="#00205B"/></g>
-        <g transform="translate(40,70)"><rect width="20" height="4" fill="#1a1a1a"/><rect y="4" width="20" height="4" fill="#DD0000"/><rect y="8" width="20" height="4" fill="#FFCE00"/></g>
-        <!-- Luftballons -->
-        <line x1="150" y1="44" x2="146" y2="18" stroke="#ccc"/><circle cx="146" cy="12" r="8" fill="#DD0000"/>
-        <line x1="156" y1="44" x2="164" y2="16" stroke="#ccc"/><circle cx="164" cy="10" r="8" fill="#FFCE00"/>
-        <line x1="153" y1="44" x2="154" y2="10" stroke="#ccc"/><circle cx="154" cy="4" r="7" fill="#fff"/>
-      </svg>
+    <div class="vr"></div>
+    <div style="width:230px;flex:none;display:flex;flex-direction:column">
+      <div class="lbl" style="margin-bottom:12px">Next 3 hours</div>
+      <div class="hours" id="hours"></div>
     </div>
-
-    <!-- Wellen -->
-    <svg class="waves w2" viewBox="0 0 2560 150" preserveAspectRatio="none" style="bottom:2vh">
-      <path fill="#2a74ad" d="M0,60 Q80,30 160,60 T320,60 T480,60 T640,60 T800,60 T960,60 T1120,60 T1280,60 T1440,60 T1600,60 T1760,60 T1920,60 T2080,60 T2240,60 T2400,60 T2560,60 V150 H0Z"/>
-    </svg>
-    <svg class="waves w1" viewBox="0 0 2560 150" preserveAspectRatio="none">
-      <path fill="#0d3d6b" d="M0,80 Q100,50 200,80 T400,80 T600,80 T800,80 T1000,80 T1200,80 T1400,80 T1600,80 T1800,80 T2000,80 T2200,80 T2400,80 T2560,80 V150 H0Z"/>
-    </svg>
+    <div class="vr"></div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="lbl" style="margin-bottom:12px">Daily forecast</div>
+      <div class="days" id="days"></div>
+    </div>
   </div>
 
-  <div class="card" id="msgCard">
-    <span id="msg">&nbsp;</span>
-    <small id="msg2">&nbsp;</small>
+  <div class="bottom">
+    <div class="news" id="newsCol">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div class="lbl">Top news</div><div class="lbl" style="color:#5f6772" id="newsUpd"></div>
+      </div>
+      <div id="lead"><div class="err">Loading news…</div></div>
+      <div class="ngrid" id="ngrid"></div>
+      <div style="margin-top:auto" id="daylight"></div>
+    </div>
+    <div class="vr" id="calVr"></div>
+    <div class="cal" id="calSmall"></div>
+    <div class="big hidden" id="calBig"></div>
   </div>
-
-
-  <!-- Geschenk zum Antippen -->
-  <div id="gift" onclick="openGift()">
-    <svg viewBox="0 0 200 200">
-      <g >
-        <rect x="25" y="85" width="150" height="105" rx="6" fill="#BA0C2F"/>
-        <rect x="88" y="85" width="24" height="105" fill="#FFCE00"/>
-        <rect x="25" y="125" width="150" height="10" fill="#fff" opacity=".9"/>
-        <rect x="25" y="128" width="150" height="4" fill="#00205B"/>
-      </g>
-      <g >
-        <rect x="15" y="62" width="170" height="30" rx="6" fill="#d0153a"/>
-        <rect x="88" y="62" width="24" height="30" fill="#FFCE00"/>
-        <path d="M100,62 C70,20 40,30 55,55 C62,66 85,64 100,62Z" fill="#FFCE00" stroke="#d99a00" stroke-width="2"/>
-        <path d="M100,62 C130,20 160,30 145,55 C138,66 115,64 100,62Z" fill="#FFCE00" stroke="#d99a00" stroke-width="2"/>
-        <circle cx="100" cy="60" r="9" fill="#1a1a1a"/>
-      </g>
-    </svg>
-    <div class="hint">🎁 Tippen zum Öffnen</div>
-  </div>
-
-  <div id="overlay">
-    <button id="closeBtn" onclick="closeGift(event)">✕ Schließen</button>
-    <div id="bigGift"><svg viewBox="0 0 200 200">
-      <g id="box">
-        <rect x="25" y="85" width="150" height="105" rx="6" fill="#BA0C2F"/>
-        <rect x="88" y="85" width="24" height="105" fill="#FFCE00"/>
-        <rect x="25" y="125" width="150" height="10" fill="#fff" opacity=".9"/>
-        <rect x="25" y="128" width="150" height="4" fill="#00205B"/>
-      </g>
-      <g id="lid">
-        <rect x="15" y="62" width="170" height="30" rx="6" fill="#d0153a"/>
-        <rect x="88" y="62" width="24" height="30" fill="#FFCE00"/>
-        <path d="M100,62 C70,20 40,30 55,55 C62,66 85,64 100,62Z" fill="#FFCE00" stroke="#d99a00" stroke-width="2"/>
-        <path d="M100,62 C130,20 160,30 145,55 C138,66 115,64 100,62Z" fill="#FFCE00" stroke="#d99a00" stroke-width="2"/>
-        <circle cx="100" cy="60" r="9" fill="#1a1a1a"/>
-      </g>
-    </svg></div>
-    <div id="cakeText">Zum Geburtstag viel Glück! 🎉</div>
-    <div id="cake" onclick="blowOut()"><svg viewBox="0 0 400 380">
-      <!-- Teller -->
-      <ellipse cx="200" cy="350" rx="190" ry="22" fill="#e9edf5"/>
-      <ellipse cx="200" cy="345" rx="170" ry="16" fill="#fff"/>
-      <!-- untere Etage -->
-      <rect x="45" y="230" width="310" height="115" rx="14" fill="#f7d9b5"/>
-      <rect x="45" y="290" width="310" height="14" fill="#BA0C2F"/>
-      <rect x="45" y="304" width="310" height="6" fill="#00205B"/>
-      <path d="M45,240 Q45,226 60,226 L340,226 Q355,226 355,240 L355,252 Q340,268 325,252 Q310,272 295,252 Q280,268 265,252 Q250,274 235,252 Q220,268 205,252 Q190,272 175,252 Q160,268 145,252 Q130,274 115,252 Q100,268 85,252 Q70,272 55,252 Q45,262 45,252Z" fill="#fff"/>
-      <g fill="#FFCE00"><circle cx="80" cy="325" r="5"/><circle cx="140" cy="325" r="5"/><circle cx="200" cy="325" r="5"/><circle cx="260" cy="325" r="5"/><circle cx="320" cy="325" r="5"/></g>
-      <!-- obere Etage -->
-      <rect x="95" y="140" width="210" height="95" rx="12" fill="#c96f4a"/>
-      <rect x="95" y="190" width="210" height="8" fill="#1a1a1a"/>
-      <rect x="95" y="198" width="210" height="8" fill="#DD0000"/>
-      <rect x="95" y="206" width="210" height="8" fill="#FFCE00"/>
-      <path d="M95,150 Q95,136 108,136 L292,136 Q305,136 305,150 L305,160 Q293,176 281,160 Q269,180 257,160 Q245,176 233,160 Q221,180 209,160 Q197,176 185,160 Q173,180 161,160 Q149,176 137,160 Q125,180 113,160 Q101,172 95,160Z" fill="#fff"/>
-      <g fill="#BA0C2F"><circle cx="120" cy="150" r="6"/><circle cx="160" cy="146" r="6"/><circle cx="240" cy="146" r="6"/><circle cx="280" cy="150" r="6"/></g>
-      <!-- Zahlenkerzen 6 und 5 -->
-      <text x="170" y="138" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="88" fill="#FFCE00" stroke="#d99a00" stroke-width="3">6</text>
-      <text x="230" y="138" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="900" font-size="88" fill="#FFCE00" stroke="#d99a00" stroke-width="3">5</text>
-      <line x1="170" y1="78" x2="170" y2="66" stroke="#333" stroke-width="2"/>
-      <line x1="230" y1="78" x2="230" y2="66" stroke="#333" stroke-width="2"/>
-      <!-- kleine Kerzen auf der unteren Etage -->
-      <g id="candles"></g>
-      <!-- Flammen -->
-      <g id="flames"></g>
-      <g id="puffs"></g>
-    </svg></div>
-    <div id="cakeHint">Tippe auf die Torte, um die Kerzen auszupusten 🌬️</div>
-  </div>
-  <canvas id="confetti"></canvas>
 </div>
 
 <script>
-/* ======================================================
-   CONFIG – Texte und Datum hier ändern
-   ====================================================== */
-var CONFIG = {
-  anrede:   "Mama",                    // Name / Anrede im Titel
-  monat:    11,                        // Geburtstag: Monat (1-12)
-  tag:      24,                        // Geburtstag: Tag
-  alter:    65,
-  // Kurze Nachricht unten (einfach ändern und index.html neu hochladen)
-  nachricht: "Wir freuen uns so, dass du mit dem Schiff zu uns nach Norwegen kommst!",
-  nachricht2: "Velkommen om bord – bis ganz bald! ❤️"
-};
-
-/* ---------- Wimpelkette ---------- */
 (function(){
-  var svg=document.getElementById('buntingSvg'), ns='http://www.w3.org/2000/svg', html='';
-  html+='<path d="M0,8 Q640,40 1280,8" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>';
-  var n=20;
-  for(var i=0;i<n;i++){
-    var x=i*(1280/n)+8, w=1280/n-16, t=i/(n-1);
-    var y=8+ (40-8)*4*t*(1-t)*0.95; // sag
-    var id='f'+i, isNo=(i%2===0);
-    html+='<clipPath id="'+id+'"><polygon points="'+x+','+y+' '+(x+w)+','+y+' '+(x+w/2)+','+(y+62)+'"/></clipPath>';
-    html+='<g clip-path="url(#'+id+')">';
-    if(isNo){
-      html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="64" fill="#BA0C2F"/>'+
-            '<rect x="'+(x+w*0.3)+'" y="'+y+'" width="'+(w*0.18)+'" height="64" fill="#fff"/>'+
-            '<rect x="'+x+'" y="'+(y+16)+'" width="'+w+'" height="12" fill="#fff"/>'+
-            '<rect x="'+(x+w*0.345)+'" y="'+y+'" width="'+(w*0.09)+'" height="64" fill="#00205B"/>'+
-            '<rect x="'+x+'" y="'+(y+19)+'" width="'+w+'" height="6" fill="#00205B"/>';
-    } else {
-      html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="21" fill="#1a1a1a"/>'+
-            '<rect x="'+x+'" y="'+(y+21)+'" width="'+w+'" height="21" fill="#DD0000"/>'+
-            '<rect x="'+x+'" y="'+(y+42)+'" width="'+w+'" height="22" fill="#FFCE00"/>';
-    }
-    html+='</g>';
-  }
-  svg.innerHTML=html;
-})();
+/* ================= SETTINGS ================= */
+// Town-level location only (no home address on a public page)
+var LOCATION = {name:"Sandnes", lat:58.85, lon:5.74};
+// Any RSS feed. Alternatives: https://www.nrk.no/rogaland/toppsaker.rss (local) · https://feeds.bbci.co.uk/news/world/rss.xml (English)
+var NEWS_FEED = {name:"NRK", url:"https://www.nrk.no/toppsaker.rss"};
+// Bin collection — copy from your tømmekalender. first = any past or future pickup date, every = weeks between pickups.
+var BINS = [
+  {name:"Restavfall", color:"#9aa3af", first:"2026-12-01", every:2},
+  {name:"Matavfall",  color:"#8bc34a", first:"2026-12-01", every:1},
+  {name:"Papir",      color:"#7fb0ff", first:"2026-12-08", every:4},
+  {name:"Plast",      color:"#f2c063", first:"2026-12-15", every:4}
+];
+/* ============================================ */
 
-/* ---------- Sterne am Himmel ---------- */
-(function(){
-  var st=document.getElementById('stage');
-  for(var i=0;i<40;i++){
-    var s=document.createElement('div'); s.className='star';
-    s.style.left=(Math.random()*100)+'vw'; s.style.top=(10+Math.random()*30)+'vh';
-    s.style.animationDelay=(Math.random()*3)+'s';
-    st.appendChild(s);
-  }
-})();
+var DEMO = /demo/.test(location.search);
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function p2(n){return ("0"+n).slice(-2);}
+function hm(d){return p2(d.getHours())+":"+p2(d.getMinutes());}
+function dkey(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function add(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function ago(d){var m=Math.round((Date.now()-d)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";var h=Math.round(m/60);return h<24?h+" h ago":Math.round(h/24)+" d ago";}
 
-/* ---------- Texte, Uhr, Countdown ---------- */
-var TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-var MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function pad(n){return (n<10?'0':'')+n;}
-var celebrate=false;
+/* ---------- scale 1280x800 stage to any screen ---------- */
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/800),st=$("stage");
+  st.style.transform="scale("+s+")";st.style.left=((innerWidth-1280*s)/2)+"px";st.style.top=((innerHeight-800*s)/2)+"px";}
+addEventListener("resize",fit);fit();
 
-document.getElementById('title').textContent='Alles Gute, '+CONFIG.anrede+'!';
-document.getElementById('msg').textContent=CONFIG.nachricht;
-document.getElementById('msg2').textContent=CONFIG.nachricht2;
-
-function tick(){
-  var now=new Date();
-  document.getElementById('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
-  document.getElementById('date').textContent=TAGE[now.getDay()]+', '+now.getDate()+'. '+MON[now.getMonth()];
-
-  var y=now.getFullYear();
-  var bday=new Date(y,CONFIG.monat-1,CONFIG.tag);
-  var bdayEnd=new Date(y,CONFIG.monat-1,CONFIG.tag+1);
-  var label=document.getElementById('countLabel'),
-      val=document.getElementById('countValue'),
-      sub=document.getElementById('countSub'),
-      subtitle=document.getElementById('sub');
-
-  if(now>=bday && now<bdayEnd){
-    celebrate=true;
-    label.textContent='Heute ist';
-    val.textContent='dein Tag! 🎉';
-    sub.textContent='Hipp hipp hurra – hurra – hurra!';
-    subtitle.textContent='Happy Birthday an Bord! 🛳️🎂';
-  } else {
-    celebrate=false;
-    var target=(now<bday)?bday:new Date(y+1,CONFIG.monat-1,CONFIG.tag);
-    var diff=target-now;
-    var d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000);
-    if(now>=bdayEnd && (now-bdayEnd)<14*86400000){
-      label.textContent='Nachträglich';
-      val.textContent='alles Liebe!';
-      sub.textContent='zum '+CONFIG.alter+'. Geburtstag';
-      subtitle.textContent='Gute Fahrt ins neue Lebensjahr ⚓';
-    } else {
-      label.textContent='Noch bis zum Geburtstag';
-      val.textContent= d>0 ? (d+(d===1?' Tag':' Tage')) : (h+' Std '+m+' Min');
-      sub.textContent= d>0 ? (h+' Std '+m+' Min') : 'Gleich ist es so weit!';
-      subtitle.textContent='Leinen los für ein neues Lebensjahr ⚓';
-    }
-  }
-}
-tick(); setInterval(tick,15000);
-
-/* ---------- Konfetti in Flaggenfarben ---------- */
-(function(){
-  var c=document.getElementById('confetti'), ctx=c.getContext('2d'), P=[];
-  var cols=['#BA0C2F','#00205B','#ffffff','#1a1a1a','#DD0000','#FFCE00'];
-  function size(){c.width=window.innerWidth;c.height=window.innerHeight;}
-  size(); window.addEventListener('resize',size);
-  function spawn(){
-    return {x:Math.random()*c.width,y:-20,vx:(Math.random()-.5)*1.2,vy:1+Math.random()*2,
-      r:Math.random()*Math.PI,vr:(Math.random()-.5)*.2,w:6+Math.random()*8,h:4+Math.random()*6,
-      col:cols[Math.floor(Math.random()*cols.length)]};
-  }
-  window.burst=function(n,cx,cy){
-    cx=cx||c.width/2; cy=cy||c.height/2;
-    for(var i=0;i<n;i++){
-      var a=Math.random()*Math.PI*2, sp=6+Math.random()*12, p=spawn();
-      p.x=cx; p.y=cy; p.vx=Math.cos(a)*sp; p.vy=Math.sin(a)*sp-6; p.g=true;
-      P.push(p);
-    }
+/* ---------- icons ---------- */
+function icon(kind,size){
+  var s=size||28,o='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',c='<path d="M7 15a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3 3 0 0 1 0 6H7z" stroke="#cfe0f0"/>';
+  var k={
+    sun:'<circle cx="12" cy="12" r="4.2" stroke="#f2c063"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="#f2c063"/>',
+    moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" stroke="#cfe0f0"/>',
+    part:'<circle cx="15" cy="8" r="3.5" stroke="#f2c063"/><path d="M6 19a3.5 3.5 0 0 1 .4-7A5 5 0 0 1 16 13.5a2.8 2.8 0 0 1 0 5.5H6z" stroke="#cfe0f0"/>',
+    cloud:'<path d="M7 17a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 11a3 3 0 0 1 0 6H7z" stroke="#cfe0f0"/>',
+    rain:c+'<path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" stroke="#6fb2ff"/>',
+    snow:c+'<path d="M9 19h.01M13 20h.01M17 19h.01M11 22h.01M15 22h.01" stroke="#ffffff" stroke-width="2.4"/>',
+    fog:'<path d="M4 9h16M6 13h12M4 17h16" stroke="#cfe0f0"/>',
+    storm:c+'<path d="M13 16l-2 3h3l-2 3" stroke="#f2c063"/>'
   };
-  function loop(){
-    var max=(celebrate||cakeOpen)?160:45;
-    if(P.length<max && Math.random()<((celebrate||cakeOpen)?.9:.25)) P.push(spawn());
-    ctx.clearRect(0,0,c.width,c.height);
-    for(var i=P.length-1;i>=0;i--){
-      var p=P[i]; if(p.g){p.vy+=.25;p.vx*=.985;if(p.vy>3.5){p.vy=3.5;p.g=false;p.vx*=.3;}} p.x+=p.vx+Math.sin(p.y/40)*.5; p.y+=p.vy; p.r+=p.vr;
-      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.col;
-      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+1); ctx.restore();
-      if(p.y>c.height+20||p.x<-40||p.x>c.width+40) P.splice(i,1);
-    }
-    requestAnimationFrame(loop);
+  return o+(k[kind]||k.cloud)+'</svg>';
+}
+function wmo(code,isDay){
+  if(code===0)return[isDay?"sun":"moon","Clear"];
+  if(code===1)return[isDay?"part":"moon","Mainly clear"];
+  if(code===2)return["part","Partly cloudy"];
+  if(code===3)return["cloud","Overcast"];
+  if(code===45||code===48)return["fog","Fog"];
+  if(code>=51&&code<=57)return["rain","Drizzle"];
+  if(code===61||code===80)return["rain","Light rain"];
+  if(code===63||code===81)return["rain","Rain"];
+  if(code===65||code===82)return["rain","Heavy rain"];
+  if(code===66||code===67)return["rain","Freezing rain"];
+  if(code>=71&&code<=77||code===85||code===86)return["snow","Snow"];
+  if(code>=95)return["storm","Thunderstorm"];
+  return["cloud","Cloudy"];
+}
+function compass(deg){return["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45)%8];}
+
+/* ---------- holidays ---------- */
+var hcache={};
+function holidays(y){
+  if(hcache[y])return hcache[y];
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  var E=new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);
+  function sun2(mo){var x=new Date(y,mo,1);return new Date(y,mo,1+((7-x.getDay())%7)+7);}
+  var x=new Date(y,11,25),a4=add(x,-(x.getDay()||7));
+  var L=[];function R(dt,n){L.push({d:dt,name:n,red:true});}function O(dt,n){L.push({d:dt,name:n,red:false});}
+  R(new Date(y,0,1),"Nyttårsdag");R(add(E,-3),"Skjærtorsdag");R(add(E,-2),"Langfredag");R(E,"1. påskedag");R(add(E,1),"2. påskedag");
+  R(new Date(y,4,1),"Arbeidernes dag");R(new Date(y,4,17),"Grunnlovsdagen");R(add(E,39),"Kristi himmelfart");R(add(E,49),"1. pinsedag");R(add(E,50),"2. pinsedag");
+  R(new Date(y,11,25),"1. juledag");R(new Date(y,11,26),"2. juledag");
+  O(new Date(y,1,6),"Samefolkets dag");O(sun2(1),"Morsdag");O(add(E,-7),"Palmesøndag");O(add(E,-1),"Påskeaften");O(add(E,48),"Pinseaften");
+  O(new Date(y,5,23),"Sankthansaften");O(sun2(10),"Farsdag");
+  O(add(a4,-21),"1. søndag i advent");O(add(a4,-14),"2. søndag i advent");O(add(a4,-7),"3. søndag i advent");O(a4,"4. søndag i advent");
+  O(new Date(y,11,24),"Julaften");O(new Date(y,11,31),"Nyttårsaften");
+  var map={};L.forEach(function(x){var kk=dkey(x.d);if(!map[kk]||x.red)map[kk]=x;});
+  return hcache[y]={list:L,map:map};
+}
+function hday(d){return holidays(d.getFullYear()).map[dkey(d)];}
+function isoWeek(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7);}
+function upcoming(today,n){
+  var y=today.getFullYear();
+  return holidays(y).list.concat(holidays(y+1).list).filter(function(h){return h.d>=today;}).sort(function(a,b){return a.d-b.d||(a.red?-1:1);}).slice(0,n);
+}
+function when(n){return n===0?"Today":n===1?"Tomorrow":"in "+n+" d";}
+
+/* ---------- calendar ---------- */
+var expanded=false;
+function monthHTML(y,mo,today,small){
+  var first=new Date(y,mo,1),off=(first.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),reds=0,cells="";
+  for(var i=0;i<off;i++)cells+='<div></div>';
+  for(var dd=1;dd<=dim;dd++){
+    var d=new Date(y,mo,dd),h=hday(d),cl=["c"];
+    if(h&&h.red)reds++;
+    if(d.getDay()===0)cl.push("sun");
+    if(d<today)cl.push("past");
+    if(h)cl.push(h.red?"red":"obs");
+    if(dkey(d)===dkey(today))cl.push("today");
+    cells+='<div class="'+cl.join(" ")+'"'+(h?' title="'+esc(h.name)+'"':'')+'>'+dd+'</div>';
   }
-  loop();
+  var dows="";["M","T","W","T","F","S","S"].forEach(function(x){dows+='<div class="dow">'+x+'</div>';});
+  var name=MON[mo]+(y!==today.getFullYear()?" "+y:"");
+  var cnt=reds?reds+" public holiday"+(reds>1?"s":""):"No public holidays";
+  return '<div class="'+(small?"sm":"")+'"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">'+
+    (small?'<div style="font-size:15px;font-weight:600">'+name+'</div><div style="font-size:11px;color:var(--dim)">'+cnt+'</div>'
+          :'<div class="disp" style="font-size:20px;font-weight:500">'+name+'</div><div class="lbl">'+cnt+'</div>')+
+    '</div><div class="mgrid">'+dows+cells+'</div></div>';
+}
+function upHTML(h,today){
+  var n=Math.round((h.d-today)/864e5),c=h.red?"r":"o";
+  return '<div class="up"><div class="d '+c+'">'+h.d.getDate()+' '+MS[h.d.getMonth()]+'</div><div class="n '+c+'">'+esc(h.name)+'</div><div class="w">'+when(n)+'</div></div>';
+}
+function renderCalendar(today){
+  var ups=upcoming(today,12);
+  var next3=ups.filter(function(h){return dkey(h.d)!==dkey(today);}).slice(0,3);
+  $("calSmall").innerHTML=monthHTML(today.getFullYear(),today.getMonth(),today,false)+
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">'+next3.map(function(h){return upHTML(h,today);}).join("")+'</div>'+
+    '<button class="btn" id="openCal" style="margin-top:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Show next 3 months</button>';
+  var months="";for(var i=0;i<4;i++){var d=new Date(today.getFullYear(),today.getMonth()+i,1);months+=monthHTML(d.getFullYear(),d.getMonth(),today,true);}
+  var last=new Date(today.getFullYear(),today.getMonth()+3,1);
+  $("calBig").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:20px;align-items:baseline">'+
+    '<div class="disp" style="font-size:22px;font-weight:500">'+MON[today.getMonth()]+' – '+MON[last.getMonth()]+'</div>'+
+    '<div style="display:flex;gap:14px" class="lbl"><span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#ff7a66;margin-right:5px"></span>Public holiday</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--amber);margin-right:5px"></span>Other day</span></div></div>'+
+    '<button class="btn" id="closeCal">Back to news</button></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">'+months+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 36px;padding-top:18px;border-top:1px solid var(--line)">'+ups.slice(0,9).map(function(h){return upHTML(h,today);}).join("")+'</div>';
+  $("openCal").onclick=function(){setExpanded(true);};
+  $("closeCal").onclick=function(){setExpanded(false);};
+}
+var collapseTimer;
+function setExpanded(v){
+  expanded=v;
+  ["newsCol","calVr","calSmall"].forEach(function(id){$(id).classList.toggle("hidden",v);});
+  $("calBig").classList.toggle("hidden",!v);
+  clearTimeout(collapseTimer);
+  if(v)collapseTimer=setTimeout(function(){setExpanded(false);},120000); // back to news after 2 min
+}
+
+/* ---------- header + bins ---------- */
+function renderHeader(now,today){
+  $("date").textContent=DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()];
+  var h=hday(today);
+  $("sub").innerHTML="Week "+isoWeek(today)+(h?' · <span class="'+(h.red?"r":"o")+'">'+esc(h.name)+'</span>':"");
+  // next bin pickup
+  var best=null,list=[];
+  BINS.forEach(function(b){
+    var p=b.first.split("-"),d=new Date(+p[0],p[1]-1,+p[2]),step=7*(b.every||1);
+    var diff=Math.round((today-d)/864e5);
+    if(diff>0)d=add(d,Math.ceil(diff/step)*step);
+    if(!best||d<best){best=d;list=[b];}else if(dkey(d)===dkey(best))list.push(b);
+  });
+  if(!best){$("bin").innerHTML="";return;}
+  var n=Math.round((best-today)/864e5),dayTxt=n===0?"Today":n===1?"Tomorrow":DAYS[best.getDay()];
+  var col=list[0].color;
+  $("bin").innerHTML='<div class="bin"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="'+esc(col)+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1.2 13h9.6L18 7"/><path d="M10 11v5M14 11v5"/></svg>'+
+    '<div><b style="color:'+esc(col)+'">'+list.map(function(b){return esc(b.name);}).join(" + ")+'</b><span>'+dayTxt+'</span></div></div>';
+}
+
+/* ---------- weather ---------- */
+var W=null;
+function weatherURL(model){
+  return "https://api.open-meteo.com/v1/forecast?latitude="+LOCATION.lat+"&longitude="+LOCATION.lon+
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day"+
+    "&hourly=temperature_2m,precipitation,weather_code,is_day"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset,daylight_duration"+
+    "&timezone=Europe%2FOslo&wind_speed_unit=ms&past_days=1&forecast_days=6"+(model?"&models="+model:"");
+}
+function loadWeather(){
+  if(DEMO){W=demoWeather();renderWeather();return;}
+  fetch(weatherURL("metno_seamless")).then(function(r){return r.json();}).then(function(j){
+    if(!j.daily||j.daily.temperature_2m_max[1]==null||!j.current)throw 0;return j;
+  }).catch(function(){return fetch(weatherURL("")).then(function(r){return r.json();});})
+  .then(function(j){W=j;renderWeather();})
+  .catch(function(){$("nowText").textContent="Weather unavailable";});
+}
+function renderWeather(){
+  if(!W)return;
+  var cur=W.current,ic=wmo(cur.weather_code,cur.is_day);
+  $("nowIcon").innerHTML=icon(ic[0],52);
+  $("nowTemp").textContent=Math.round(cur.temperature_2m)+"°";
+  $("nowText").textContent=ic[1];
+  $("nowSub").textContent=LOCATION.name+" · feels like "+Math.round(cur.apparent_temperature)+"° · "+Math.round(cur.wind_speed_10m)+" m/s "+compass(cur.wind_direction_10m);
+  // next 3 hours
+  var now=Date.now(),H=W.hourly,idx=[];
+  for(var i=0;i<H.time.length&&idx.length<3;i++){if(new Date(H.time[i]).getTime()>now)idx.push(i);}
+  var mx=Math.max(1.5,Math.max.apply(null,idx.map(function(i){return H.precipitation[i]||0;})));
+  $("hours").innerHTML=idx.map(function(i){var t=new Date(H.time[i]),p=H.precipitation[i]||0;
+    return '<div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">'+p2(t.getHours())+':00</div>'+
+      '<div style="font-size:22px;font-weight:500">'+Math.round(H.temperature_2m[i])+'°</div>'+
+      '<div class="bartrack"><div style="height:'+Math.round(p/mx*100)+'%"></div></div>'+
+      '<div style="font-size:12px;color:var(--rain);font-weight:500">'+(p>0?p.toFixed(1)+' mm':'Dry')+'</div></div>';}).join("");
+  // daily (index 0 = yesterday because past_days=1)
+  var D=W.daily,h="";
+  for(var k=1;k<=5&&k<D.time.length;k++){
+    var dd=new Date(D.time[k]+"T12:00"),w=wmo(D.weather_code[k],1),mm=D.precipitation_sum[k]||0;
+    h+='<div class="day'+(k===1?" now":"")+'"><div style="font-size:12px;font-weight:600;color:#cfd5dd">'+(k===1?"Today":DAYS[dd.getDay()].slice(0,3))+'</div>'+icon(w[0],28)+
+      '<div style="font-size:15px;font-weight:600">'+Math.round(D.temperature_2m_max[k])+'° <span style="color:var(--dim);font-weight:500">'+Math.round(D.temperature_2m_min[k])+'°</span></div>'+
+      '<div style="font-size:11px;color:var(--rain)">'+(mm>=0.1?mm.toFixed(1)+' mm':'Dry')+'</div></div>';
+  }
+  $("days").innerHTML=h;
+  renderDaylight();
+}
+
+/* ---------- daylight arc ---------- */
+function renderDaylight(){
+  if(!W||!W.daily)return;
+  var D=W.daily,rise=new Date(D.sunrise[1]),set=new Date(D.sunset[1]),now=new Date();
+  var len=D.daylight_duration[1],diff=Math.round((len-D.daylight_duration[0])/60);
+  var hrs=Math.floor(len/3600),mins=Math.round((len%3600)/60);
+  var t=Math.max(0,Math.min(1,(now-rise)/(set-rise)));
+  var x0=60,x1=730,cx=395,cy=-56,y0=84;
+  var sx=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,sy=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y0;
+  var label,up=now>=rise&&now<=set;
+  if(now<rise){var m1=Math.round((rise-now)/60000);label="Sunrise in "+(m1>=60?Math.floor(m1/60)+" h "+(m1%60)+" min":m1+" min");}
+  else if(now>set){label="Sun set at "+hm(set);}
+  else{var m2=Math.round((set-now)/60000);label=(m2>=60?Math.floor(m2/60)+" h "+(m2%60)+" min":m2+" min")+" of light left";}
+    var dtxt=diff===0?"same as yesterday":Math.abs(diff)+" min "+(diff<0?"shorter":"longer")+" than yesterday";
+  var F='font-family="Inter, sans-serif"';
+  $("daylight").innerHTML='<svg width="100%" viewBox="0 0 790 104" role="img" aria-label="Sunrise '+hm(rise)+', sunset '+hm(set)+'" style="display:block;overflow:visible">'+
+   '<defs><linearGradient id="dF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c063" stop-opacity="0.32"/><stop offset="1" stop-color="#f2c063" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="dS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a5c"/><stop offset="0.5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>'+
+   '<radialGradient id="dG"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'+
+   '<clipPath id="dC"><rect x="0" y="-60" width="'+sx.toFixed(1)+'" height="170"/></clipPath></defs>'+
+   '<line x1="0" y1="84" x2="790" y2="84" stroke="#262c35"/>'+
+   '<path d="M60 84 Q395 -56 730 84" fill="none" stroke="#3a3f47" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>'+
+   '<path d="M60 84 Q395 -56 730 84 Z" fill="url(#dF)" clip-path="url(#dC)"/>'+
+   '<path d="M60 84 Q395 -56 730 84" fill="none" stroke="url(#dS)" stroke-width="3" stroke-linecap="round" clip-path="url(#dC)"/>'+
+   '<circle cx="60" cy="84" r="4" fill="'+(now>=rise?"#ff8a5c":"#3a3f47")+'"/><circle cx="730" cy="84" r="4" fill="'+(now>set?"#ff8a5c":"#3a3f47")+'"/>'+
+   (up?'<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="26" fill="url(#dG)"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="9" fill="#ffd27a"/>':'')+
+   '<text x="395" y="-6" fill="#f2c063" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+label+'</text>'+
+   '<text x="60" y="102" fill="#cfd5dd" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+hm(rise)+'</text>'+
+   '<text x="730" y="102" fill="#cfd5dd" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+hm(set)+'</text>'+
+   '<text x="395" y="102" fill="#8a929d" font-size="12" '+F+' text-anchor="middle">'+hrs+' h '+mins+' min daylight · '+dtxt+'</text></svg>';
+}
+
+/* ---------- news ---------- */
+function parseXML(txt){
+  var doc=new DOMParser().parseFromString(txt,"text/xml"),items=[].slice.call(doc.querySelectorAll("item"));
+  if(!items.length)throw 0;
+  return items.map(function(it){var g=function(t){var n=it.querySelector(t);return n?n.textContent:"";};
+    return{title:g("title"),desc:g("description"),date:new Date(g("pubDate"))};});
+}
+function loadNews(){
+  if(DEMO){renderNews(demoNews());return;}
+  var u=NEWS_FEED.url;
+  fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseXML)
+  .catch(function(){return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(j){
+    if(j.status!=="ok")throw 0;return j.items.map(function(i){return{title:i.title,desc:i.description,date:new Date(i.pubDate.replace(" ","T")+"Z")};});});})
+  .catch(function(){return fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u)).then(function(r){return r.text();}).then(parseXML);})
+  .then(renderNews)
+  .catch(function(){$("lead").innerHTML='<div class="err">News unavailable right now — retrying in 15 min.</div>';});
+}
+function strip(h){var d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim();}
+function renderNews(items){
+  items=items.filter(function(i){return i.title;}).slice(0,5);
+  if(!items.length)throw 0;
+  var a=items[0],src=esc(NEWS_FEED.name);
+  $("lead").innerHTML='<div class="lead-meta">'+src+' · '+ago(a.date)+'</div><div class="lead-title disp">'+esc(strip(a.title))+'</div>'+
+    (strip(a.desc)?'<div class="lead-desc">'+esc(strip(a.desc))+'</div>':'');
+  $("ngrid").innerHTML=items.slice(1).map(function(i){return '<div><div class="m">'+src+' · '+ago(i.date)+'</div><div class="t">'+esc(strip(i.title))+'</div></div>';}).join("");
+  $("newsUpd").textContent="Updated "+hm(new Date());
+}
+
+/* ---------- demo data (open index.html?demo to preview offline) ---------- */
+function demoWeather(){
+  var base=new Date();base.setMinutes(0,0,0);var ht=[],tt=[],pp=[],cc=[];
+  for(var i=-2;i<10;i++){var t=new Date(base.getTime()+i*36e5);ht.push(t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate())+"T"+p2(t.getHours())+":00");tt.push(6-i*0.3);pp.push([0.2,0.5,0.8,1.2,0.4,0.1,0,0,0,0,0,0][i+2]);cc.push(61);}
+  var td=midnight(new Date()),ds=[];for(var k=-1;k<6;k++){var d=add(td,k);ds.push(d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()));}
+  var day=td.getFullYear()+"-"+p2(td.getMonth()+1)+"-"+p2(td.getDate());
+  return{current:{temperature_2m:6.2,apparent_temperature:3,weather_code:61,wind_speed_10m:7,wind_direction_10m:225,is_day:1},
+    hourly:{time:ht,temperature_2m:tt,precipitation:pp,weather_code:cc},
+    daily:{time:ds,weather_code:[61,61,63,3,2,61,3],temperature_2m_max:[7,8,7,5,4,5,6],temperature_2m_min:[3,4,3,2,1,2,3],precipitation_sum:[3,4.2,9.5,1.1,0,2.3,0.5],
+      sunrise:[day+"T08:50",day+"T08:52"],sunset:[day+"T15:45",day+"T15:43"],daylight_duration:[24840,24660]}};
+}
+function demoNews(){var n=Date.now();return[
+  {title:"Strong wind warning for the Rogaland coast from tonight",desc:"Gusts up to 25 m/s expected along the coast; ferry crossings may be delayed on Monday morning.",date:new Date(n-32*6e4)},
+  {title:"Rogaland county budget for 2027 approved after late-night session",date:new Date(n-60*6e4)},
+  {title:"Oil price edges higher ahead of next week's OPEC+ meeting",date:new Date(n-120*6e4)},
+  {title:"New AI rules for European companies take effect in the new year",date:new Date(n-180*6e4)},
+  {title:"Christmas lights switched on in Sandnes sentrum this weekend",date:new Date(n-300*6e4)}];}
+
+/* ---------- loop ---------- */
+var lastDay="";
+function tick(){
+  var now=new Date(),today=midnight(now);
+  $("clock").textContent=hm(now);
+  if(dkey(today)!==lastDay){lastDay=dkey(today);renderHeader(now,today);renderCalendar(today);setExpanded(expanded);}
+  renderDaylight();
+}
+tick();setInterval(tick,20000);
+loadWeather();setInterval(loadWeather,15*60000);
+loadNews();setInterval(loadNews,15*60000);
+setTimeout(function(){location.reload();},6*36e5);
 })();
-
-
-/* ---------- Geschenk öffnen → Torte ---------- */
-var cakeOpen=false, busy=false, autoClose=null;
-(function(){
-  var cg=document.getElementById('candles'), fg=document.getElementById('flames'), pg=document.getElementById('puffs');
-  var cols=['#BA0C2F','#fff','#00205B','#DD0000','#FFCE00','#fff','#BA0C2F','#FFCE00'];
-  var C=[[62,226],[82,226],[318,226],[338,226],[118,136],[282,136]], h='',f='',pf='';
-  for(var i=0;i<C.length;i++){
-    var x=C[i][0], top=C[i][1]-34, col=cols[i%cols.length];
-    h+='<rect x="'+(x-4.5)+'" y="'+top+'" width="9" height="36" rx="2" fill="'+col+'" stroke="#bbb" stroke-width="1"/>';
-    h+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(top-8)+'" stroke="#333" stroke-width="1.5"/>';
-    f+=flame(x,top-8,1);
-    pf+='<circle class="puff" cx="'+x+'" cy="'+(top-16)+'" r="7" fill="#ccc"/>';
-  }
-  f+=flame(170,66,1.4)+flame(230,66,1.4);
-  pf+='<circle class="puff" cx="170" cy="55" r="9" fill="#ccc"/><circle class="puff" cx="230" cy="55" r="9" fill="#ccc"/>';
-  cg.innerHTML=h; fg.innerHTML=f; pg.innerHTML=pf;
-  function flame(x,y,k){
-    return '<g class="flame"><ellipse cx="'+x+'" cy="'+(y-10*k)+'" rx="'+(7*k)+'" ry="'+(12*k)+'" fill="#ff9d00"/>'+
-           '<ellipse cx="'+x+'" cy="'+(y-7*k)+'" rx="'+(3.5*k)+'" ry="'+(7*k)+'" fill="#fff3a0"/>'+
-           '<circle cx="'+x+'" cy="'+(y-10*k)+'" r="'+(20*k)+'" fill="#ffd36b" opacity=".18"/></g>';
-  }
-})();
-
-function openGift(){
-  if(busy) return; busy=true;
-  var ov=document.getElementById('overlay'), bg=document.getElementById('bigGift'),
-      cake=document.getElementById('cake');
-  document.getElementById('gift').className='gone';
-  cake.className=''; cake.querySelector('svg').setAttribute('class','');
-  ov.className='show'; bg.style.display='block'; bg.className='shake';
-  setTimeout(function(){
-    bg.className='open'; burst(220);
-    setTimeout(function(){
-      bg.style.display='none'; ov.className='show cake'; cake.className='show';
-      cakeOpen=true; burst(180); playSong();
-      setTimeout(function(){burst(120,window.innerWidth*.2,window.innerHeight*.6);},700);
-      setTimeout(function(){burst(120,window.innerWidth*.8,window.innerHeight*.6);},1200);
-      busy=false;
-      autoClose=setTimeout(function(){closeGift();},90000);
-    },1100);
-  },1300);
-}
-function blowOut(){
-  var svg=document.querySelector('#cake svg');
-  if(svg.getAttribute('class')==='out'){ svg.setAttribute('class',''); return; } // wieder anzünden
-  svg.setAttribute('class','out');
-  document.getElementById('cakeText').textContent='Hurra! 🥳 Hipp hipp hurra!';
-  burst(250); setTimeout(function(){burst(200);},500);
-}
-function closeGift(e){
-  if(e) e.stopPropagation();
-  clearTimeout(autoClose); cakeOpen=false; busy=false;
-  document.getElementById('overlay').className='';
-  document.getElementById('gift').className='';
-  document.getElementById('bigGift').className='';
-  document.getElementById('cakeText').textContent='Zum Geburtstag viel Glück! 🎉';
-}
-
-/* "Zum Geburtstag viel Glück" – kleine Melodie (Web Audio) */
-function playSong(){
-  try{
-    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-    var ac=new AC(), t=ac.currentTime+.1;
-    var N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
-    var song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
-              ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
-              ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
-              ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2.5]];
-    var beat=.42;
-    for(var i=0;i<song.length;i++){
-      var o=ac.createOscillator(), g=ac.createGain(), d=song[i][1]*beat;
-      o.type='triangle'; o.frequency.value=N[song[i][0]];
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.25,t+.03);
-      g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d);
-      t+=d;
-    }
-  }catch(err){}
-}
-
-/* Seite alle 6 Stunden neu laden (falls Datei aktualisiert wurde) */
-setInterval(function(){ if(!cakeOpen) location.reload(); },6*3600*1000);
 </script>
 </body>
 </html>
