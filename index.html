@@ -18,7 +18,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
 .vr{width:1px;background:var(--line);flex:none}
 .lbl{font-size:1.75rem;color:var(--muted)}
 .clock{font-size:8.6rem;font-weight:300;line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums;cursor:pointer}
-.bin{display:inline-flex;align-items:center;gap:1rem;margin-top:1.1rem}
+.bin{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem}.bin>div{margin-left:.5rem;min-width:0}
 .bin b{display:block;font-size:2rem;font-weight:600;line-height:1.15}
 .bin span{display:block;font-size:1.75rem;color:var(--muted)}
 .wx{display:flex;gap:3rem;flex:1;min-width:0;cursor:pointer;border-radius:1.6rem}
@@ -157,12 +157,17 @@ var TEMP_ADJ = -2;
 var WEATHER_APP = "https://dingerst-cell.github.io/weather/";
 // Any RSS feed. Alternatives: https://www.nrk.no/rogaland/toppsaker.rss (local) · https://feeds.bbci.co.uk/news/world/rss.xml (English)
 var NEWS_FEED = {name:"NRK", url:"https://www.nrk.no/toppsaker.rss"};
-// Bin collection — copy from your tømmekalender. first = any pickup date, every = weeks between pickups.
+// Bin collection for the house (from "Renovasjon i Sandnes"): Wednesdays, each bin every 3 weeks.
+// first = one known pickup date, every = weeks between pickups, until = last date (optional)
 var BINS = [
-  {name:"Restavfall", color:"#9aa3af", first:"2026-12-01", every:2},
-  {name:"Matavfall",  color:"#8bc34a", first:"2026-12-01", every:1},
-  {name:"Papir",      color:"#7fb0ff", first:"2026-12-08", every:4},
-  {name:"Plast",      color:"#f2c063", first:"2026-12-15", every:4}
+  {name:"Matavfall",  icon:"mat",   color:"#5cb85c", first:"2026-12-02", every:3},
+  {name:"Papir",      icon:"papir", color:"#4a8ad4", first:"2026-12-09", every:3},
+  {name:"Restavfall", icon:"rest",  color:"#8d949e", first:"2026-12-16", every:3},
+  {name:"Plast",      icon:"plast", color:"#9b4dbf", first:"2026-12-16", every:3},
+  // Hageavfall: same weeks as Matavfall, only in the months listed (Jan 13 is in the app; Mar–Nov is the kommune's season — check in March)
+  {name:"Hageavfall", icon:"hage",  color:"#3f7f3a", first:"2027-01-13", every:3, months:[1,3,4,5,6,7,8,9,10,11]},
+  // One-off pickups
+  {name:"Juletre",    icon:"tre",   color:"#2e5a35", dates:["2027-01-13"]}
 ];
 // Bus: stop id from Entur (same as the weather app), only buses whose sign contains one of these words, walking time to the stop
 var BUS_STOP = "NSR:StopPlace:26271", BUS_WORDS = ["sandnes"], WALK_MIN = 6;
@@ -171,6 +176,7 @@ var AUTO_BACK_MIN = 5;
 /* ============================================ */
 
 var DEMO=/demo/.test(location.search);
+var FAKE=(location.search.match(/today=(\d{4}-\d\d-\d\d)/)||[])[1];
 var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -318,21 +324,48 @@ function renderCalendar(today){
 
 /* ---------- header + bins ---------- */
 function renderHeader(now,today){
+  if(FAKE){var fp=FAKE.split('-');today=new Date(+fp[0],fp[1]-1,+fp[2]);}
   $("date").textContent=DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()];
   var h=hday(today);
   $("sub").innerHTML="Week "+isoWeek(today)+(h?' · <span class="'+(h.red?"r":"o")+'">'+esc(h.name)+'</span>':"");
   var best=null,list=[];
+  function pd(x){var p=x.split("-");return new Date(+p[0],p[1]-1,+p[2]);}
   BINS.forEach(function(b){
-    var p=b.first.split("-"),d=new Date(+p[0],p[1]-1,+p[2]),step=7*(b.every||1);
-    var diff=Math.round((today-d)/864e5);
-    if(diff>0)d=add(d,Math.ceil(diff/step)*step);
+    var d=null;
+    if(b.dates){b.dates.map(pd).forEach(function(x){if(x>=today&&(!d||x<d))d=x;});}
+    else{
+      var step=7*(b.every||1);d=pd(b.first);
+      var diff=Math.round((today-d)/864e5);
+      if(diff>0)d=add(d,Math.ceil(diff/step)*step);
+      for(var g=0;b.months&&b.months.indexOf(d.getMonth()+1)<0&&g<30;g++)d=add(d,step);
+      if(b.until&&d>pd(b.until))d=null;
+    }
+    if(!d)return;
     if(!best||d<best){best=d;list=[b];}else if(dkey(d)===dkey(best))list.push(b);
   });
   if(!best){$("bin").innerHTML="";return;}
-  var n=Math.round((best-today)/864e5),dayTxt=n===0?"Today":n===1?"Tomorrow":DAYS[best.getDay()];
-  var col=list[0].color;
-  $("bin").innerHTML='<div class="bin"><svg viewBox="0 0 24 24" fill="none" stroke="'+esc(col)+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:3.6rem;height:3.6rem;flex:none"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1.2 13h9.6L18 7"/><path d="M10 11v5M14 11v5"/></svg>'+
-    '<div><b style="color:'+esc(col)+'">'+list.map(function(b){return esc(b.name);}).join(" + ")+'</b><span>'+dayTxt+'</span></div></div>';
+  var n=Math.round((best-today)/864e5),hr=now.getHours();
+  var dayTxt=n===0?"Today":n===1?(hr>=15?"Put out tonight":"Tomorrow"):DAYS[best.getDay()].slice(0,3)+" "+best.getDate()+" "+MS[best.getMonth()];
+  var hol=hday(best);if(hol&&hol.red)dayTxt+=" · holiday, check app";
+  var urgent=n===0||(n===1&&hr>=15);
+  var names=list.map(function(b){var c=b.color==="#8d949e"?"#c3c8cf":b.color==="#2e5a35"||b.color==="#3f7f3a"?"#7cc47a":b.color;return '<span style="display:inline;font-size:inherit;color:'+c+'">'+esc(b.name)+'</span>';});
+  var when='<span style="'+(urgent?"color:#f2c063;font-weight:600":"")+'">'+dayTxt+'</span>';
+  var icons=list.map(function(b){return binIcon(b);}).join("");
+  $("bin").innerHTML=list.length<=2
+    ?'<div class="bin">'+icons+'<div><b>'+names.join(" + ")+'</b>'+when+'</div></div>'
+    :'<div class="bin">'+icons+'<div>'+when+'</div></div><b style="display:block;font-size:1.7rem;font-weight:600;margin-top:.5rem;white-space:nowrap">'+names.join(" · ")+'</b>';
+}
+function binIcon(b){
+  var g={
+    mat:'<path d="M12 7c-1.5-1.6-4.5-1.3-5 1.6-.5 3 1.6 7.4 3.3 8.4.8.5 1.2.1 1.7.1s.9.4 1.7-.1c1.7-1 3.8-5.4 3.3-8.4-.5-2.9-3.5-3.2-5-1.6z" fill="#fff"/><path d="M12 7c0-1.4.6-2.4 1.6-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
+    papir:'<path d="M8.5 5h5l3 3v11h-8z" fill="#fff"/><path d="M13.5 5v3h3" fill="none" stroke="'+b.color+'" stroke-width="1.2"/>',
+    rest:'<path d="M7.5 18.5c0-4 1.7-7 4.5-8 2.8 1 4.5 4 4.5 8z" fill="#fff"/><path d="M10.2 9.8l-.8-2.3M13.8 9.8l.8-2.3M12 9.6V7.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+    plast:'<path d="M10.5 5h3v2.2l1.3 1.8v9.5h-5.6V9l1.3-1.8z" fill="#fff"/>',
+    hage:'<path d="M12 4.5c3.2 2 4.6 5 4.2 8.2-.3 2.6-2.1 4.3-4.2 4.3s-3.9-1.7-4.2-4.3C7.4 9.5 8.8 6.5 12 4.5z" fill="#fff"/><path d="M12 7v13M12 11l-2.2-1.8M12 11l2.2-1.8M12 14l-2.6-2M12 14l2.6-2" stroke="'+b.color+'" stroke-width="1.1" stroke-linecap="round"/>',
+    tre:'<path d="M12 4l4.5 6h-2.2l3.2 4.2h-2.6l3 3.8H6.1l3-3.8H6.5l3.2-4.2H7.5z M11 18h2v2.5h-2z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/>'
+  };
+  var bg=b.icon==="rest"?"#2a2e35":b.color;
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:4rem;height:4rem;flex:none"><rect width="24" height="24" rx="'+(b.icon==="tre"?12:4)+'" fill="'+bg+'"/>'+(g[b.icon]||g.rest)+'</svg>';
 }
 
 /* ---------- weather ---------- */
